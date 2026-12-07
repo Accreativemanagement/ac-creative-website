@@ -189,3 +189,8 @@ input, select, textarea, button { font: inherit; }
 .form-status--ok { color: #166534; }
 .form-status--error { color: #B91C1C; }
 .contact-form button:disabled { opacity: 0.7; cursor: wait; }
+
+/* Profile links (About) */
+.profile-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.btn--ghost { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--navy); color: var(--navy); padding: 12px 20px; font-size: 16px; }
+.btn--ghost:hover { background: var(--navy); color: var(--white); }
