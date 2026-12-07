@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A&amp;C Creative Management | Buy and sell for less on the Front Range</title>
+<meta name="description" content="Full-service Colorado real estate. Buyers get up to 50% of the commission back at closing; sellers list with full service starting at 1%.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <nav class="nav" aria-label="Main">
+    <a href="#top" class="logo">
+      <span class="logo__mark">A<span>&amp;</span>C</span>
+      <span class="logo__name">Creative Management</span>
+    </a>
+    <div class="nav__links">
+      <a href="#buyers">Buyers</a>
+      <a href="#sellers">Sellers</a>
+      <a href="#calculator">Savings calculator</a>
+      <a href="#about">About</a>
+      <a href="#contact" class="nav__cta">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section id="top" class="hero bg-navy">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Serving buyers and sellers across Colorado</p>
+        <h1 class="hero__title">Full-service real estate. <span>Keep more of your money.</span></h1>
+        <p class="hero__sub">Buyers can get up to 50% of my commission back at closing. Sellers list with full service starting at 1%, with a plan to be under contract in 30 days.</p>
+        <ul class="checklist">
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F26B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No upfront costs, no cut corners</li>
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F26B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Licensed Colorado broker with you from first call to keys</li>
+          <li><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F26B3A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Your savings in writing before you sign</li>
+        </ul>
+        <div class="hero__actions">
+          <a href="#buyers" class="btn btn--primary">Get up to 50% back when you buy</a>
+          <a href="#sellers" class="btn btn--outline">Full service listing starting at 1%</a>
+        </div>
+      </div>
+      <div class="hero__photo">
+        <img src="images/cody-phillips.jpg" alt="Cody Phillips, A&amp;C Creative Management" width="1000" height="953">
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer stats -->
+  <section class="stats-wrap" aria-label="The offers at a glance">
+    <div class="stats">
+      <div class="stat"><div class="stat__num">50%</div><div class="stat__label">of my commission back to buyers at closing, up to</div></div>
+      <div class="stat"><div class="stat__num">1%</div><div class="stat__label">full-service listing fee, starting at</div></div>
+      <div class="stat"><div class="stat__num">30</div><div class="stat__label">days: our target from launch to contract</div></div>
+      <div class="stat"><div class="stat__num">$0</div><div class="stat__label">upfront to get started</div></div>
+    </div>
+  </section>
+
+  <!-- Service area -->
+  <section class="area-wrap" aria-labelledby="area">
+    <div class="container area bg-navy">
+      <div class="area__copy">
+        <p class="eyebrow">Service area</p>
+        <h2 id="area" class="area__title">From the Front Range to the high country.</h2>
+        <p>Wherever you're buying or selling in Colorado, we can almost certainly help. Ask us about your area.</p>
+      </div>
+      <ul class="pills">
+        <li>Denver metro</li>
+        <li>Colorado Springs</li>
+        <li>Boulder</li>
+        <li>Vail</li>
+        <li>Estes Park</li>
+        <li>Manitou Springs</li>
+        <li>Fort Collins</li>
+        <li>Breckenridge</li>
+        <li>Winter Park</li>
+        <li class="pill--accent">And almost anywhere in between</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Savings calculator -->
+  <section id="calculator" class="calc">
+    <div class="container calc__inner">
+      <div class="calc__form">
+        <p class="eyebrow">Savings calculator</p>
+        <h2 class="section-title">See what you keep.</h2>
+        <p class="lede">Enter a home price. You'll see your estimated cash back as a buyer and your estimated savings as a seller.</p>
+        <label for="price">Home price</label>
+        <input id="price" inputmode="numeric" autocomplete="off" value="$500,000">
+        <label for="rate">Buyer agent commission (%)</label>
+        <input id="rate" inputmode="decimal" autocomplete="off" value="2.5">
+      </div>
+      <div class="calc__results" aria-live="polite">
+        <div class="result result--dark">
+          <div class="result__label">Buying: your estimated cash back at closing</div>
+          <div class="result__value" id="rebate">$6,250</div>
+          <div class="result__note">Up to 50% of a <span id="comm">$12,500</span> buyer agent commission, after a $5,000 minimum fee</div>
+        </div>
+        <div class="result result--light">
+          <div class="result__label">Selling: what you keep at 1% vs. a 2.5% listing fee</div>
+          <div class="result__value" id="save">$7,500</div>
+          <div class="result__note">Listing fee of <span id="fee">$5,000</span> instead of <span id="fee-high">$12,500</span></div>
+        </div>
+        <p class="calc__disclaimer">Estimates only. Your actual credit depends on the compensation received at closing and your lender's approval. Brokerage fees are negotiable.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Buyers -->
+  <section id="buyers" class="section bg-panel buyers">
+    <div class="container">
+      <p class="eyebrow">For buyers</p>
+      <h2 class="section-title section-title--narrow">Full buyer representation, with up to 50% of my commission back at closing.</h2>
+      <p class="lede">You get the same search, offer strategy and negotiation as any full-service agent. Then up to 50% of my commission comes back to you as a credit at closing.</p>
+      <div class="card-grid">
+        <div class="card"><h3>Cover closing costs</h3><p>Bring less cash to the closing table.</p></div>
+        <div class="card"><h3>Buy down your rate</h3><p>Where your lender allows it, lower your monthly payment.</p></div>
+        <div class="card"><h3>Prepaids and escrow</h3><p>Cover upfront taxes and insurance your lender requires.</p></div>
+      </div>
+      <p class="fine">Your lender must approve the credit. I coordinate with them before you write an offer.</p>
+    </div>
+  </section>
+
+  <!-- Sellers -->
+  <section id="sellers" class="section">
+    <div class="container">
+      <p class="eyebrow">For sellers: the 30-Day Sale Plan</p>
+      <h2 class="section-title section-title--narrow">Full service starting at 1%. A plan to be under contract in 30 days.</h2>
+      <p class="lede">A lower fee doesn't mean less service. Every listing gets the full package, built for the most money, the least time and the least hassle.</p>
+      <div class="card-grid card-grid--wide">
+        <div class="card card--accent"><h3>More money</h3><ul><li>Pricing strategy built on recent sales</li><li>Professional photos, video and floor plan</li><li>Staging guidance</li><li>Offer negotiation on price and terms</li></ul></div>
+        <div class="card card--accent"><h3>Less time</h3><ul><li>7-day prep plan before launch</li><li>Launch-day marketing push and social ads</li><li>First-weekend open house</li><li>Day 10 checkpoint to adjust on data</li></ul></div>
+        <div class="card card--accent"><h3>Less hassle</h3><ul><li>Showing scheduling and feedback handled</li><li>Weekly updates, every week</li><li>Inspection, appraisal and title managed</li><li>One point of contact to closing</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section bg-navy" aria-labelledby="how">
+    <div class="container">
+      <h2 id="how" class="steps__title">How it works</h2>
+      <ol class="steps">
+        <li class="step"><div class="step__num" aria-hidden="true">01</div><h3>Book a free strategy call</h3><p>15 minutes on your goals, timeline and budget or price.</p></li>
+        <li class="step"><div class="step__num" aria-hidden="true">02</div><h3>Get your savings in writing</h3><p>Your credit or your listing fee is spelled out in your agreement.</p></li>
+        <li class="step"><div class="step__num" aria-hidden="true">03</div><h3>Close and keep more</h3><p>Your savings show up on the closing statement.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container about__inner">
+      <img class="about__photo" src="images/cody-phillips.jpg" alt="Cody Phillips" width="1000" height="953" loading="lazy">
+      <div class="about__copy">
+        <p class="eyebrow">About</p>
+        <h2 class="section-title">Meet Cody Phillips</h2>
+        <p>Born and raised in Colorado, I have a deep appreciation for the communities, lifestyle, and opportunities that make this state such a great place to call home. As a licensed Colorado real estate broker, I proudly help buyers and sellers throughout the state, from the Front Range to mountain communities like Evergreen and Breckenridge.</p>
+        <p>Through A&amp;C Creative Management, my goal is to provide high-quality, full-service real estate representation, personalized guidance, and expert negotiation without the unnecessary costs. Whether you're buying your first home, selling your current property, or investing in real estate, I'm committed to helping you achieve the best possible outcome while keeping more money in your pocket.</p>
+        <p>My priority is making sure your best interests come first at every stage of the process. From developing a clear strategy from day one to negotiating the best possible terms, every decision is made with your goals in mind. My commitment is to deliver exceptional service, protect your bottom line, and help you walk away with the best possible outcome and more money in your pocket.</p>
+        <p>From your first home to your next investment, you deserve expert guidance without overpaying for it. Get the full-service representation, personalized attention, and negotiating support you need to make the most of your real estate transaction, whether you're buying or selling, while keeping more money in your pocket.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section bg-panel">
+    <div class="container contact__inner">
+      <div class="contact__copy">
+        <h2 class="section-title">Let's talk about your move.</h2>
+        <p class="lede">Tell me a little about your plans. I'll reply the same day with your estimated savings.</p>
+        <p class="contact__line"><a href="tel:+17209545362">(720) 954-5362</a></p>
+        <p class="contact__line"><a href="mailto:codyp@navcolorado.com">codyp@navcolorado.com</a></p>
+      </div>
+      <!-- Posts to the /api/lead server function, which creates the lead in Follow Up Boss. -->
+      <form class="contact-form" method="post" action="/api/lead">
+        <div class="hp-field" aria-hidden="true"><label for="company">Company</label><input id="company" name="company" tabindex="-1" autocomplete="off"></div>
+        <div class="field"><label for="fn">First name *</label><input id="fn" name="first_name" autocomplete="given-name" required></div>
+        <div class="field"><label for="ln">Last name *</label><input id="ln" name="last_name" autocomplete="family-name" required></div>
+        <div class="field"><label for="em">Email *</label><input id="em" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="ph">Mobile *</label><input id="ph" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field"><label for="goal">I want to</label><select id="goal" name="goal"><option>Buy a home</option><option>Sell my home</option><option>Buy and sell</option></select></div>
+        <div class="field"><label for="tl">Timeline</label><select id="tl" name="timeline"><option>0-3 months</option><option>3-6 months</option><option>6-12 months</option><option>Just exploring</option></select></div>
+        <div class="consent"><input id="sms" name="sms_consent" type="checkbox" value="yes"><label for="sms">I agree to receive calls and texts about my real estate plans from A&amp;C Creative Management, including automated texts. Consent isn't required to buy or sell. Message and data rates may apply. Reply STOP to opt out.</label></div>
+        <button type="submit" class="btn btn--primary">Get my savings estimate</button>
+        <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer__inner">
+    <div class="footer__top">
+      <span class="footer__brand">A<span>&amp;</span>C <small>Creative Management</small></span>
+      <span><a href="tel:+17209545362">(720) 954-5362</a> · <a href="mailto:codyp@navcolorado.com">codyp@navcolorado.com</a></span>
+    </div>
+    <div class="brokerage">
+      <img src="images/nav-real-estate-logo.png" alt="NAV Real Estate logo" width="56" height="56" loading="lazy">
+      <span>Brokered by <strong>NAV Real Estate</strong></span>
+    </div>
+    <p>A&amp;C Creative Management is Cody Phillips, Colorado real estate broker, brokered by NAV Real Estate, 1777 S Harrison Street, Denver, CO 80210.</p>
+    <p>Buyer credit: up to 50% of the buyer agent compensation actually received at closing, after a $5,000 minimum brokerage fee, under a written buyer agreement. The credit must be disclosed to and approved by your lender, appears on your closing statement, and can't be used toward your down payment; lender limits may reduce it. Listing fee starts at 1% of the sale price and is set in your listing agreement; compensation to a buyer's agent, if offered, is separate. The 30-day plan is a target, not a guarantee of sale or price. All commissions are negotiable and not set by law.</p>
+    <!-- TODO: point these at real pages once they exist. -->
+    <p><a href="#top">Privacy policy</a> · <a href="#top">Accessibility</a> · <a href="#top">Equal Housing Opportunity</a></p>
+  </div>
+</footer>
+
+<script src="js/calculator.js"></script>
+<script src="js/contact.js"></script>
+</body>
+</html>
