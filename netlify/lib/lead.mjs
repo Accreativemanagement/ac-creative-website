@@ -6,7 +6,7 @@ const FUB_EVENTS_URL = 'https://api.followupboss.com/v1/events';
 const SOURCE = 'A&C Creative Management website';
 
 const GOALS = ['Buy a home', 'Sell my home', 'Buy and sell'];
-const TIMELINES = ['0-3 months', '3-6 months', '6-12 months', 'Just exploring'];
+const TIMELINES = ['0-3 months', '3-6 months', '6-12 months', 'Just exploring', 'Just curious'];
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -49,6 +49,14 @@ export async function handleLead(request, env, fetchImpl = fetch) {
   const goal = GOALS.includes(data.goal) ? data.goal : GOALS[0];
   const timeline = TIMELINES.includes(data.timeline) ? data.timeline : 'Not given';
   const smsConsent = data.sms_consent === 'yes';
+  // Optional details sent by the Buyers and Sellers page forms.
+  const extras = [
+    ['Page', clean(data.page, 40)],
+    ['Price range', clean(data.price_range, 80)],
+    ['Areas', clean(data.areas, 300)],
+    ['Property address', clean(data.address, 300)],
+    ['Listed now', clean(data.listing_status, 80)],
+  ].filter(([, value]) => value);
 
   const missing = [];
   if (!firstName) missing.push('first name');
@@ -69,6 +77,7 @@ export async function handleLead(request, env, fetchImpl = fetch) {
     message: [
       `Goal: ${goal}`,
       `Timeline: ${timeline}`,
+      ...extras.map(([label, value]) => `${label}: ${value}`),
       `Calls/texts consent: ${smsConsent ? 'Yes, checked on ' + new Date().toISOString() : 'Not given'}`,
     ].join('\n'),
     person: {

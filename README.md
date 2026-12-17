@@ -3,13 +3,15 @@
 Plain HTML/CSS/JS site, plus one server function that sends contact-form leads to Follow Up Boss.
 
 ```
-index.html                  the page
+index.html                  home page
+buyers.html                 buyers page
+sellers.html                sellers page
 css/styles.css              colors, fonts, layout
 js/calculator.js            savings calculator
 js/contact.js               sends the contact form to /api/lead
 netlify/functions/lead.mjs  /api/lead on Netlify
 netlify/lib/lead.mjs        builds the Follow Up Boss lead (host-agnostic)
-images/                     headshot, NAV logo
+images/                     cody-headshot.jpg, nav-pin.png (NAV logo)
 ```
 
 ## Deploy on Netlify
