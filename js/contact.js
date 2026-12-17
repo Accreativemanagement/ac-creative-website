@@ -4,6 +4,8 @@
   if (!form) return;
   var button = form.querySelector('button[type="submit"]');
   var status = document.getElementById('form-status');
+  var buttonText = button.textContent;
+  var sms = form.querySelector('[name="sms_consent"]');
 
   function show(message, kind) {
     status.textContent = message;
@@ -15,7 +17,7 @@
     if (!form.reportValidity()) return;
 
     var body = new FormData(form);
-    if (!document.getElementById('sms').checked) body.delete('sms_consent');
+    if (sms && !sms.checked) body.delete('sms_consent');
 
     button.disabled = true;
     button.textContent = 'Sending…';
@@ -36,7 +38,7 @@
       })
       .then(function () {
         button.disabled = false;
-        button.textContent = 'Get my savings estimate';
+        button.textContent = buttonText;
       });
   });
 })();

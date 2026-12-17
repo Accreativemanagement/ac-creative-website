@@ -1,4 +1,6 @@
-// Savings calculator: buyer cash back and seller listing-fee savings.
+// Savings calculators. The home page shows buyer cash back and seller savings;
+// buyers.html shows only cash back and sellers.html only seller savings.
+// Each output is filled only if its element is on the page.
 (function () {
   var MIN_FEE = 5000;     // minimum brokerage fee kept on a purchase
   var BUYER_SHARE = 0.5;  // up to 50% of the buyer agent commission back
@@ -6,8 +8,8 @@
   var LIST_HIGH = 0.025;  // typical listing fee for comparison
 
   var priceInput = document.getElementById('price');
+  if (!priceInput) return;
   var rateInput = document.getElementById('rate');
-  if (!priceInput || !rateInput) return;
 
   var out = {
     rebate: document.getElementById('rebate'),
@@ -19,20 +21,21 @@
 
   function fmt(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
   function priceValue() { return Number(priceInput.value.replace(/[^0-9]/g, '')) || 0; }
+  function set(el, text) { if (el) el.textContent = text; }
 
   function update() {
     var price = priceValue();
-    var rate = parseFloat(rateInput.value.replace(/[^0-9.]/g, '')) || 0;
+    var rate = rateInput ? parseFloat(rateInput.value.replace(/[^0-9.]/g, '')) || 0 : 0;
     var comm = price * rate / 100;
     var rebate = Math.max(0, Math.min(comm * BUYER_SHARE, comm - MIN_FEE));
     var fee = price * LIST_LOW;
     var feeHigh = price * LIST_HIGH;
 
-    out.rebate.textContent = fmt(rebate);
-    out.comm.textContent = fmt(comm);
-    out.save.textContent = fmt(feeHigh - fee);
-    out.fee.textContent = fmt(fee);
-    out.feeHigh.textContent = fmt(feeHigh);
+    set(out.rebate, fmt(rebate));
+    set(out.comm, fmt(comm));
+    set(out.save, fmt(feeHigh - fee));
+    set(out.fee, fmt(fee));
+    set(out.feeHigh, fmt(feeHigh));
   }
 
   priceInput.addEventListener('input', function () {
@@ -40,10 +43,12 @@
     priceInput.value = price ? fmt(price) : '';
     update();
   });
-  rateInput.addEventListener('input', function () {
-    rateInput.value = rateInput.value.replace(/[^0-9.]/g, '');
-    update();
-  });
+  if (rateInput) {
+    rateInput.addEventListener('input', function () {
+      rateInput.value = rateInput.value.replace(/[^0-9.]/g, '');
+      update();
+    });
+  }
 
   update();
 })();
